@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TET Maths Mock Test - Part 10</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Arial, sans-serif; background: #fffde7; padding: 20px; line-height: 1.6; }
+        .container { max-width: 900px; margin: 0 auto; background: white; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); overflow: hidden; }
+        .header { background: linear-gradient(135deg, #fbc02d, #f57f17); color: #333; padding: 25px; text-align: center; }
+        .timer-bar { background: #fff9c4; padding: 15px; display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #fff176; position: sticky; top: 0; z-index: 100; }
+        .quiz-body { padding: 25px; }
+        .question-card { margin-bottom: 30px; padding: 20px; border: 1px solid #eee; border-radius: 10px; background: #fff; border-left: 5px solid #fbc02d; }
+        .question-text { font-size: 1.1rem; font-weight: 600; margin-bottom: 15px; color: #333; }
+        .option-item label { display: block; padding: 12px; border: 1px solid #ddd; border-radius: 8px; cursor: pointer; transition: 0.3s; margin-bottom: 10px; }
+        .option-item label:hover { background: #fffde7; border-color: #fbc02d; }
+        #submit-btn { width: 100%; padding: 15px; background: #fbc02d; color: #333; border: none; border-radius: 8px; font-size: 1.2rem; cursor: pointer; font-weight: bold; }
+        #result-section { display: none; padding: 30px; text-align: center; }
+        .score-circle { width: 150px; height: 150px; border-radius: 50%; background: #fbc02d; color: #333; display: flex; align-items: center; justify-content: center; font-size: 2.2rem; margin: 20px auto; font-weight: bold; }
+        .review-card { padding: 20px; margin-bottom: 20px; border-radius: 10px; text-align: left; border: 1px solid #ddd; }
+        .correct-card { border-left: 5px solid #28a745; background: #f4fff6; }
+        .wrong-card { border-left: 5px solid #dc3545; background: #fff5f5; }
+        .explanation { margin-top: 10px; padding: 12px; background: #fff9c4; border-radius: 5px; font-size: 0.95rem; color: #f57f17; border: 1px dashed #fbc02d; }
+        .footer { background: #333; color: white; padding: 25px; text-align: center; font-size: 0.9rem; border-top: 4px solid #fbc02d; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>TET Maths Paper-2: Part 10</h1>
+        <p>Trigonometry & Applications (త్రికోణమితి & అనువర్తనాలు)</p>
+    </div>
+
+    <div class="timer-bar">
+        <div id="timer" style="font-weight: bold; color: #f57f17; font-size: 1.2rem;">Time Left: 45:00</div>
+        <div id="q-counter">Questions: 30</div>
+    </div>
+
+    <div class="quiz-body" id="quiz-area">
+        <form id="quizForm">
+            <div id="questions-container"></div>
+            <button type="button" id="submit-btn" onclick="submitQuiz()">Submit Test / ఫలితాలు చూడండి</button>
+        </form>
+    </div>
+
+    <div id="result-section">
+        <h2>Your Result / మీ ఫలితం</h2>
+        <div class="score-circle" id="score-val">0%</div>
+        <p id="marks-summary" style="margin-bottom: 20px; font-size: 1.2rem;"></p>
+        <div id="review-container"></div>
+        <button onclick="location.reload()" style="padding: 10px 20px; cursor:pointer; background:#333; color:white; border:none; border-radius:5px;">Restart Test</button>
+    </div>
+
+    <div class="footer">
+        <p style="font-size: 1.1rem; font-weight: bold; margin-bottom: 5px;">A MUNINDER RAJU</p>
+        <p>HM CHINCHOLI B, NIRMAL DIST</p>
+        <p>Email: muninderadluri@gmail.com</p>
+    </div>
+</div>
+
+<script>
+    const questions = [
+        { q: "1. The value of sin 30 degrees is: | sin 30 డిగ్రీల విలువ ఎంత?", options: ["0", "1/2", "sqrt(3)/2", "1"], correct: 1, exp: "Standard value: sin 30 = 1/2. | వివరణ: ప్రామాణిక విలువ ప్రకారం sin 30 = 1/2." },
+        { q: "2. In a right-angled triangle, sin A is defined as: | లంబకోణ త్రిభుజంలో sin A అనగా:", options: ["Adj/Hyp", "Opp/Hyp | ఎదుటి భుజం/కర్ణం", "Opp/Adj", "Hyp/Opp"], correct: 1, exp: "Sine is the ratio of opposite side to hypotenuse. | వివరణ: Sine అంటే ఎదుటి భుజం మరియు కర్ణంల నిష్పత్తి." },
+        { q: "3. The value of cos 0 degrees is: | cos 0 డిగ్రీల విలువ ఎంత?", options: ["0", "1/2", "1", "Undefined"], correct: 2, exp: "Standard value: cos 0 = 1. | వివరణ: cos 0 విలువ 1 కి సమానం." },
+        { q: "4. tan A is equal to: | tan A దేనికి సమానం?", options: ["sin A / cos A", "cos A / sin A", "1 / sin A", "sin A * cos A"], correct: 0, exp: "Tangent is the ratio of Sine to Cosine. | వివరణ: tan A = sin A / cos A." },
+        { q: "5. Value of sin^2 A + cos^2 A is: | sin^2 A + cos^2 A విలువ ఎంత?", options: ["0", "1", "-1", "2"], correct: 1, exp: "Fundamental Trigonometric Identity. | వివరణ: ఇది ప్రాథమిక త్రికోణమితి సర్వసమీకరణం, దీని విలువ ఎల్లప్పుడూ 1." },
+        { q: "6. If tan A = 1, then the angle A is: | tan A = 1 అయితే, కోణం A ఎంత?", options: ["30", "45", "60", "90"], correct: 1, exp: "tan 45 = 1. | వివరణ: 45 డిగ్రీల వద్ద టాంజెంట్ విలువ 1 అవుతుంది." },
+        { q: "7. The reciprocal of sin A is: | sin A యొక్క వ్యుత్క్రమం (Reciprocal) ఏది?", options: ["cos A", "sec A", "cosec A", "cot A"], correct: 2, exp: "Cosecant is 1/Sine. | వివరణ: sin A కి వ్యుత్క్రమం cosec A." },
+        { q: "8. Value of sec^2 A - tan^2 A is: | sec^2 A - tan^2 A విలువ ఎంత?", options: ["0", "1", "-1", "2"], correct: 1, exp: "Standard Identity: 1 + tan^2 A = sec^2 A. | వివరణ: సర్వసమీకరణం ప్రకారం దీని విలువ 1." },
+        { q: "9. Value of sin 90 + cos 90 is: | sin 90 + cos 90 విలువ ఎంత?", options: ["1", "0", "2", "Undefined"], correct: 0, exp: "1 + 0 = 1. | వివరణ: sin 90 = 1 మరియు cos 90 = 0, కాబట్టి మొత్తం 1." },
+        { q: "10. In a triangle, if sin A = 3/5, then cos A is: | ఒక త్రిభుజంలో sin A = 3/5 అయితే, cos A ఎంత?", options: ["4/5", "5/3", "3/4", "1/5"], correct: 0, exp: "Using Pythagoras: sqrt(5^2 - 3^2) = 4. cos A = 4/5. | వివరణ: పైథాగరస్ త్రికం (3,4,5) ప్రకారం ఆసన్న భుజం 4, కాబట్టి cos A = 4/5." },
+        { q: "11. The value of tan 60 degrees is: | tan 60 డిగ్రీల విలువ ఎంత?", options: ["1", "1/sqrt(3)", "sqrt(3)", "0"], correct: 2, exp: "Standard value: tan 60 = sqrt(3). | వివరణ: tan 60 విలువ రూట్ 3." },
+        { q: "12. sin (90 - A) is equal to: | sin (90 - A) దేనికి సమానం?", options: ["sin A", "cos A", "tan A", "-cos A"], correct: 1, exp: "Complementary angle formula. | వివరణ: పూరక కోణాల సూత్రం ప్రకారం sin(90-A) = cos A." },
+        { q: "13. If cos A = 1/2, find sec A: | cos A = 1/2 అయితే, sec A విలువ ఎంత?", options: ["1", "2", "sqrt(2)", "1/sqrt(2)"], correct: 1, exp: "sec A = 1/cos A = 1/(1/2) = 2. | వివరణ: secant అంటే cosine కి వ్యుత్క్రమం." },
+        { q: "14. Value of cosec^2 A - cot^2 A is: | cosec^2 A - cot^2 A విలువ ఎంత?", options: ["1", "0", "-1", "2"], correct: 0, exp: "Standard Identity. | వివరణ: సర్వసమీకరణం ప్రకారం దీని విలువ 1." },
+        { q: "15. The value of tan 45 * cot 45 is: | tan 45 * cot 45 విలువ ఎంత?", options: ["0", "1", "2", "1/2"], correct: 1, exp: "1 * 1 = 1. | వివరణ: రెండూ ఒకదానికొకటి వ్యుత్క్రమాలు మరియు 45 వద్ద వాటి విలువ 1." },
+        { q: "16. A ladder 10m long reaches a window 5m high. Angle of inclination: | 10మీ పొడవున్న నిచ్చెన 5మీ ఎత్తున్న కిటికీని తాకితే, అది చేసే కోణం ఎంత?", options: ["30", "45", "60", "90"], correct: 0, exp: "sin A = Opp/Hyp = 5/10 = 1/2. So A = 30. | వివరణ: sin A = 1/2 కావున కోణం 30 డిగ్రీలు." },
+        { q: "17. Value of sin 45 is: | sin 45 డిగ్రీల విలువ ఎంత?", options: ["1/2", "1/sqrt(2)", "sqrt(3)/2", "1"], correct: 1, exp: "Standard value: 1/sqrt(2). | వివరణ: sin 45 మరియు cos 45 రెండూ 1/రూట్ 2 కి సమానం." },
+        { q: "18. tan 30 * tan 60 is equal to: | tan 30 * tan 60 విలువ ఎంత?", options: ["1/3", "1", "3", "0"], correct: 1, exp: "(1/sqrt(3)) * sqrt(3) = 1. | వివరణ: ఒకదానికొకటి క్యాన్సిల్ అయ్యి 1 మిగులుతుంది." },
+        { q: "19. If sin A = cos A, then A is: | sin A = cos A అయితే, కోణం A ఎంత?", options: ["0", "30", "45", "60"], correct: 2, exp: "At 45 degrees, both sine and cosine are 1/sqrt(2). | వివరణ: 45 డిగ్రీల వద్ద రెండు నిష్పత్తులు సమానంగా ఉంటాయి." },
+        { q: "20. The angle of elevation of the sun when the shadow of a pole is equal to its height: | ఒక స్తంభం నీడ దాని ఎత్తుకు సమానంగా ఉన్నప్పుడు సూర్యుని ఊర్ధ్వ కోణం ఎంత?", options: ["30", "45", "60", "90"], correct: 1, exp: "tan A = height/shadow = 1. So A = 45. | వివరణ: ఎత్తు, నీడ సమానమైతే tan A = 1 అవుతుంది, అంటే కోణం 45." },
+        { q: "21. sec A in terms of sin A is: | sec A ని sin A రూపంలో తెలిపితే:", options: ["1/sin A", "1/sqrt(1-sin^2 A)", "sqrt(1-sin^2 A)", "sin A"], correct: 1, exp: "sec A = 1/cos A = 1/sqrt(1-sin^2 A). | వివరణ: cos A = sqrt(1-sin^2 A) కాబట్టి." },
+        { q: "22. The value of cos 90 degrees is: | cos 90 డిగ్రీల విలువ ఎంత?", options: ["1", "0", "1/2", "Undefined"], correct: 1, exp: "Standard value: 0. | వివరణ: cos 90 విలువ సున్నా." },
+        { q: "23. Value of sin 10 / cos 80 is: | sin 10 / cos 80 విలువ ఎంత?", options: ["0", "1", "10", "80"], correct: 1, exp: "sin 10 = cos (90-10) = cos 80. So ratio is 1. | వివరణ: పూరక కోణాల ప్రకారం లవము, హారము సమానం." },
+        { q: "24. In tan theta, as theta increases from 0 to 90, the value: | tan theta లో కోణం 0 నుండి 90 కి పెరిగే కొద్దీ దాని విలువ:", options: ["Increases | పెరుగుతుంది", "Decreases", "Remains same", "First increases then decreases"], correct: 0, exp: "tan 0 = 0, tan 90 = infinity. Value increases. | వివరణ: కోణం పెరిగే కొద్దీ టాంజెంట్ విలువ పెరుగుతుంది." },
+        { q: "25. 1 - cos^2 A is equal to: | 1 - cos^2 A దేనికి సమానం?", options: ["sin A", "sin^2 A", "tan^2 A", "cos A"], correct: 1, exp: "From identity sin^2 A + cos^2 A = 1. | వివరణ: సర్వసమీకరణం నుండి 1 - cos^2 A = sin^2 A." },
+        { q: "26. cosec 30 + sec 60 is: | cosec 30 + sec 60 విలువ ఎంత?", options: ["2", "4", "1", "0"], correct: 1, exp: "2 + 2 = 4. | వివరణ: cosec 30 = 2 మరియు sec 60 = 2. మొత్తం 4." },
+        { q: "27. Height of a tower is 20m. Angle of elevation from 20m away is: | 20మీ ఎత్తున్న టవర్ ను 20మీ దూరం నుండి చూసినప్పుడు ఊర్ధ్వ కోణం ఎంత?", options: ["30", "45", "60", "90"], correct: 1, exp: "tan A = 20/20 = 1. So A = 45. | వివరణ: ఎత్తు, దూరం సమానం కాబట్టి tan A = 1." },
+        { q: "28. sin A can never be greater than: | sin A విలువ ఎన్నడూ దేనికంటే ఎక్కువగా ఉండదు?", options: ["0", "1", "2", "0.5"], correct: 1, exp: "The value of sine and cosine always lies between -1 and 1. | వివరణ: Sine విలువ గరిష్టంగా 1 మాత్రమే ఉంటుంది." },
+        { q: "29. cot A is not defined for A = | కోణం ఎంత ఉన్నప్పుడు cot A నిర్వచించబడదు?", options: ["0", "45", "90", "60"], correct: 0, exp: "cot 0 = 1/tan 0 = 1/0 = Undefined. | వివరణ: సున్నా డిగ్రీల వద్ద cot విలువ నిర్వచించలేము." },
+        { q: "30. Value of (sin 30 + cos 30) - (sin 60 + cos 60) is: | (sin 30 + cos 30) - (sin 60 + cos 60) విలువ ఎంత?", options: ["0", "1", "2", "-1"], correct: 0, exp: "sin 30 = cos 60 and cos 30 = sin 60. They cancel out. | వివరణ: విలువలన్నీ సమానంగా ఉండి క్యాన్సిల్ అవుతాయి, ఫలితం 0." }
+    ];
+
+    function renderQuestions() {
+        const container = document.getElementById('questions-container');
+        questions.forEach((q, index) => {
+            let optionsHtml = q.options.map((opt, i) => `
+                <div class="option-item">
+                    <label><input type="radio" name="q${index}" value="${i}"> ${opt}</label>
+                </div>
+            `).join('');
+            container.innerHTML += `<div class="question-card"><div class="question-text">${q.q}</div>${optionsHtml}</div>`;
+        });
+    }
+
+    function submitQuiz() {
+        let score = 0;
+        let reviewHtml = "";
+        questions.forEach((q, index) => {
+            const selected = document.querySelector(`input[name="q${index}"]:checked`);
+            const userAns = selected ? parseInt(selected.value) : -1;
+            const isCorrect = userAns === q.correct;
+            if (isCorrect) score++;
+            reviewHtml += `<div class="review-card ${isCorrect ? 'correct-card' : 'wrong-card'}">
+                <p><strong>Question ${index + 1}:</strong> ${q.q}</p>
+                <p>Your Answer: ${userAns === -1 ? 'Not Answered' : q.options[userAns]}</p>
+                ${!isCorrect ? `<p style="color:green; font-weight:bold;">Correct Answer: ${q.options[q.correct]}</p>` : ''}
+                <div class="explanation"><strong>Explanation / వివరణ:</strong><br>${q.exp}</div>
+            </div>`;
+        });
+        document.getElementById('quiz-area').style.display = 'none';
+        document.getElementById('result-section').style.display = 'block';
+        document.getElementById('score-val').innerText = `${((score/questions.length)*100).toFixed(0)}%`;
+        document.getElementById('marks-summary').innerText = `You scored ${score} out of 30. / మీరు 30 కి ${score} మార్కులు సాధించారు.`;
+        document.getElementById('review-container').innerHTML = reviewHtml;
+        window.scrollTo(0,0);
+    }
+    window.onload = renderQuestions;
+</script>
+</body>
+</html>
